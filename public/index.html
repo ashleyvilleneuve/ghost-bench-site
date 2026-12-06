@@ -98,6 +98,14 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .close h2{color:#fff}
 .close p{color:#dfe2ff;margin:12px 0 0;font-size:18px}
 .close .call{font-size:15px;margin-top:14px}
+.copy{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
+.copy:hover{background:rgba(255,255,255,.12)}
+.copy:focus-visible{outline:3px solid #ffd9a8;outline-offset:3px}
+.addr{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.copies{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.close .incl{font-size:16px;margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 .close .call a{color:#fff}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
@@ -128,7 +136,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         <p class="sub">Ghost Bench Studio builds custom Shopify storefront features for design-led agencies. You send the Figma, we hand back a finished, tested feature. Your client never knows we were here.</p>
         <div class="cta-row">
           <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature&amp;body=Hi%20Ghost%20Bench%2C%0A%0AName%20and%20agency%3A%20%0AFigma%20link%3A%20%0AStore%20and%20theme%20setup%20%28theme%2C%20and%20whether%20the%20content%20lives%20in%20Shopify%20or%20comes%20from%20a%20PIM%2C%20app%20or%20data%20feed%29%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Start a feature <span aria-hidden="true">→</span></a>
-          <span class="small">or email <a href="mailto:hello@ghostbench.studio">hello@ghostbench.studio</a></span>
+          <span class="small addr">or email <a href="mailto:hello@ghostbench.studio">hello@ghostbench.studio</a> <button type="button" class="copy" data-copy="hello@ghostbench.studio" data-done="Email address copied" hidden>Copy</button></span>
         </div>
         <p class="small tagline">White-label by default. Your name on it, our hands build it.</p>
       </div>
@@ -346,9 +354,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <div>
         <h2 id="close-h">Got a Figma file that needs a pair of hands?</h2>
         <p>Send it over. Within two business days you'll have a confirmed feature count, a written scope and an invoice.</p>
+        <p class="incl">Include your name and agency, the Figma link, the store and theme setup, and your target launch date.</p>
+        <pre id="intake" hidden>Name and agency: 
+Figma link: 
+Store and theme setup (theme, and whether the content lives in Shopify or comes from a PIM, app or data feed): 
+Target launch date: 
+Anything else we should know: </pre>
       </div>
       <div>
         <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature&amp;body=Hi%20Ghost%20Bench%2C%0A%0AName%20and%20agency%3A%20%0AFigma%20link%3A%20%0AStore%20and%20theme%20setup%20%28theme%2C%20and%20whether%20the%20content%20lives%20in%20Shopify%20or%20comes%20from%20a%20PIM%2C%20app%20or%20data%20feed%29%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Email hello@ghostbench.studio</a>
+        <div class="copies">
+          <button type="button" class="copy" data-copy="hello@ghostbench.studio" data-done="Email address copied" hidden>Copy email address</button>
+          <button type="button" class="copy" data-copy-from="intake" data-done="Intake template copied" hidden>Copy intake template</button>
+        </div>
         <p class="call"><a href="https://cal.com/ashley-villeneuve-8jxehh/15min">Not actually a ghost. Book a 15-minute intro call.</a></p>
       </div>
     </div>
@@ -362,5 +380,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   </div>
 </footer>
 
+<p class="sr" role="status" id="copy-status"></p>
+<script>
+{
+  const status = document.getElementById("copy-status");
+  const fallback = text => {
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); return ok;
+  };
+  for (const b of document.querySelectorAll(".copy")) {
+    b.hidden = false;
+    const label = b.textContent;
+    b.addEventListener("click", async () => {
+      const src = b.dataset.copyFrom ? document.getElementById(b.dataset.copyFrom).textContent : b.dataset.copy;
+      let ok = false;
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(src); ok = true; } } catch (e) {}
+      if (!ok) ok = fallback(src);
+      b.textContent = ok ? "Copied" : "Couldn't copy";
+      status.textContent = ok ? b.dataset.done : "Copy failed. The address is hello@ghostbench.studio";
+      setTimeout(() => { b.textContent = label; status.textContent = ""; }, 2500);
+    });
+  }
+}
+</script>
 </body>
 </html>
