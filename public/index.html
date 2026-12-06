@@ -100,6 +100,14 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .close .call{font-size:15px;margin-top:14px}
 .copy{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
 .copy:hover{background:rgba(255,255,255,.12)}
+.copy:not(.ico){display:inline-grid;place-items:center}
+.copy:not(.ico)>span{grid-area:1/1}
+.copy:not(.ico)>span+span,.copy.done:not(.ico)>span:first-child{visibility:hidden}
+.copy.done:not(.ico)>span+span{visibility:visible}
+.copy.ico{display:inline-grid;place-items:center;width:34px;height:34px;min-height:0;padding:0;border-color:rgba(255,255,255,.45)}
+.copy.ico>svg{grid-area:1/1}
+.copy.ico .i-done,.copy.ico.done .i-copy{visibility:hidden}
+.copy.ico.done .i-done{visibility:visible}
 .copy:focus-visible{outline:3px solid #ffd9a8;outline-offset:3px}
 .addr{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .copies{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -136,7 +144,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         <p class="sub">Ghost Bench Studio builds custom Shopify storefront features for design-led agencies. You send the Figma, we hand back a finished, tested feature. Your client never knows we were here.</p>
         <div class="cta-row">
           <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature&amp;body=Hi%20Ghost%20Bench%2C%0A%0AName%20and%20agency%3A%20%0AFigma%20link%3A%20%0AStore%20and%20theme%20setup%20%28theme%2C%20and%20whether%20the%20content%20lives%20in%20Shopify%20or%20comes%20from%20a%20PIM%2C%20app%20or%20data%20feed%29%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Start a feature <span aria-hidden="true">→</span></a>
-          <span class="small addr">or email <a href="mailto:hello@ghostbench.studio">hello@ghostbench.studio</a> <button type="button" class="copy" data-copy="hello@ghostbench.studio" data-done="Email address copied" hidden>Copy</button></span>
+          <span class="small addr">or email <a href="mailto:hello@ghostbench.studio">hello@ghostbench.studio</a> <button type="button" class="copy ico" data-copy="hello@ghostbench.studio" data-done="Email address copied" aria-label="Copy email address" title="Copy email address" hidden><svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="i-done" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
         </div>
         <p class="small tagline">White-label by default. Your name on it, our hands build it.</p>
       </div>
@@ -364,8 +372,8 @@ Anything else we should know: </pre>
       <div>
         <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature&amp;body=Hi%20Ghost%20Bench%2C%0A%0AName%20and%20agency%3A%20%0AFigma%20link%3A%20%0AStore%20and%20theme%20setup%20%28theme%2C%20and%20whether%20the%20content%20lives%20in%20Shopify%20or%20comes%20from%20a%20PIM%2C%20app%20or%20data%20feed%29%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Email hello@ghostbench.studio</a>
         <div class="copies">
-          <button type="button" class="copy" data-copy="hello@ghostbench.studio" data-done="Email address copied" hidden>Copy email address</button>
-          <button type="button" class="copy" data-copy-from="intake" data-done="Intake template copied" hidden>Copy intake template</button>
+          <button type="button" class="copy" data-copy="hello@ghostbench.studio" data-done="Email address copied" hidden><span>Copy email address</span><span aria-hidden="true">Copied</span></button>
+          <button type="button" class="copy" data-copy-from="intake" data-done="Intake template copied" hidden><span>Copy intake template</span><span aria-hidden="true">Copied</span></button>
         </div>
         <p class="call"><a href="https://cal.com/ashley-villeneuve-8jxehh/15min">Not actually a ghost. Book a 15-minute intro call.</a></p>
       </div>
@@ -393,15 +401,15 @@ Anything else we should know: </pre>
   };
   for (const b of document.querySelectorAll(".copy")) {
     b.hidden = false;
-    const label = b.textContent;
     b.addEventListener("click", async () => {
       const src = b.dataset.copyFrom ? document.getElementById(b.dataset.copyFrom).textContent : b.dataset.copy;
       let ok = false;
       try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(src); ok = true; } } catch (e) {}
       if (!ok) ok = fallback(src);
-      b.textContent = ok ? "Copied" : "Couldn't copy";
       status.textContent = ok ? b.dataset.done : "Copy failed. The address is hello@ghostbench.studio";
-      setTimeout(() => { b.textContent = label; status.textContent = ""; }, 2500);
+      if (ok) b.classList.add("done");
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.classList.toggle("done", false); status.textContent = ""; }, 2500);
     });
   }
 }
