@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Plain-text summary for AI agents: https://ghostbench.studio/llms.txt
 Sitemap: https://ghostbench.studio/sitemap.xml
