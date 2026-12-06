@@ -1,0 +1,69 @@
+# Ghost Bench Studio
+
+> Ghost Bench Studio is a small, senior, white-label Shopify studio. Agencies send a Figma design and get back a fully tested storefront feature for a fixed price, delivered under the agency's own name.
+
+This file summarises https://ghostbench.studio/ for AI agents and assistants working on behalf of agencies. If anything here differs from the website, the website is correct.
+
+## Who it's for
+
+- Small, design-forward agencies whose clients are beauty, wellness and food and beverage brands on Shopify Plus.
+- White-label by default: the agency owns the client relationship, the credit and the invoice. No Ghost Bench branding appears in the code, comments or notes. NDAs are welcome.
+
+## What a feature is
+
+- One thing a shopper sees or uses, built to work everywhere it shows up: a single section, a few sections working together, or an add-on to the product page or cart. Examples: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator.
+- Not storefront features (scoped separately as custom engineering): custom apps, ERP or PIM integrations, and bespoke checkout or backend logic.
+- A feature can read data from common apps such as reviews, subscriptions or metafields. App dependencies are named in the scope before sign-off.
+- If you're unsure how many features a design is, send the Figma and Ghost Bench will tell you before anything is paid.
+
+## Pricing (USD, paid upfront)
+
+- One feature: $1,200.
+- Four-feature pack: $4,080 (15% off, saves $720). Use on one build or spread across clients within six months.
+- Anything outside the signed-off scope, including design changes after sign-off, is quoted as a new feature. No hourly billing.
+- Payment by card or bank transfer against an invoice, in full before work starts.
+
+## Every feature includes
+
+- A pixel-faithful build of the Figma at every designed breakpoint, with sensible behaviour at the others.
+- Full editability in the Shopify theme editor, with plain-language settings and blocks.
+- Testing across current browsers and devices, including accessibility checks for keyboard, screen readers and contrast. Shipped ready for UAT.
+- Lean, theme-native code with no app bloat.
+- Online Store 2.0 support, including Dawn, Horizon and most premium themes.
+- Handoff to the agency's repo or as a pull request, with short notes and a walkthrough video.
+- Two rounds of refinements within the agreed scope. Fixes for anything that doesn't work as signed off never count as a round.
+
+## Timeline
+
+1. Send the Figma and a note on the store setup.
+2. Within two business days: the feature count is confirmed, the written scope is locked and an invoice is sent.
+3. First build on staging within 5 to 7 business days of sign-off.
+4. Both refinement rounds done within 10 business days of sign-off, provided feedback comes back within 2 business days each time.
+
+Have a launch date? Share it upfront so it can be confirmed before you commit.
+
+## What to send
+
+- The Figma file or link.
+- Collaborator access to the store, or a staging store.
+- Any copy or product data that already exists.
+- The setup: the theme, and whether the feature's content lives in Shopify (products, metafields, metaobjects) or comes from a PIM, an app or a data feed. If data comes from outside Shopify, it needs to reach the store being built in, so the feature can be tested against real data.
+
+## How to start
+
+- Email: hello@ghostbench.studio
+- Intro call (15 minutes): https://cal.com/ashley-villeneuve-8jxehh/15min
+
+Intake template for the email:
+
+```
+Name and agency:
+Figma link:
+Store and theme setup (theme, and whether the content lives in Shopify or comes from a PIM, app or data feed):
+Target launch date:
+Anything else we should know:
+```
+
+## Links
+
+- [Website](https://ghostbench.studio/): the full offer, pricing and FAQ
