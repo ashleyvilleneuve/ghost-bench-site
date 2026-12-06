@@ -179,8 +179,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         <path d="M0 40l7 14 7-14z" fill="#f2c08a"/>
         <rect y="-6" width="14" height="8" rx="2" fill="#ff6b4a"/>
       </g>
-      <rect x="360" y="282" width="80" height="10" rx="2" fill="#f4f4f8"/>
-      <path d="M360 287h80" stroke="#2433d6" stroke-width="1" stroke-dasharray="2 6"/>
     </g>
     <g transform="translate(-50 0)">
     <!-- storefront panel being assembled -->
@@ -197,14 +195,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <circle cx="265" cy="62" r="16" fill="#d9954d"/>
       <rect x="14" y="100" width="94" height="40" rx="6" fill="#e9ebf7"/>
       <rect x="118" y="100" width="94" height="40" rx="6" fill="#e9ebf7"/>
-      <!-- the block being placed -->
-      <g transform="translate(222 92) rotate(-6)">
-        <rect width="94" height="40" rx="6" fill="#c5caff" stroke="#2433d6" stroke-width="2" stroke-dasharray="5 4"/>
+      <!-- empty slot waiting for the block -->
+      <rect x="222" y="100" width="94" height="40" rx="6" fill="none" stroke="#9aa3ff" stroke-width="2" stroke-dasharray="5 4"/>
+      <!-- the block, lifted and about to drop in -->
+      <g transform="translate(240 -24) rotate(-8)">
+        <rect width="94" height="40" rx="6" fill="#c5caff" stroke="#ffffff" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="6" rx="3" fill="#2433d6"/>
+        <rect x="12" y="23" width="26" height="6" rx="3" fill="#2433d6" opacity=".5"/>
       </g>
     </g>
     <!-- ghost -->
     <g class="ghost">
-      <g transform="translate(860 118)">
+      <g transform="translate(892 118)">
         <ellipse cx="62" cy="182" rx="56" ry="8" fill="#141c7a" opacity=".45"/>
         <path d="M0 74C0 30 28 0 62 0s62 30 62 74v86l-13-10-13 12-12-12-12 12-12-12-13 12-12-12-13 10-12-10-12 10z" fill="url(#sheet)"/>
         <path d="M100 18c12 12 20 30 22 52" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
@@ -213,8 +215,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         <circle cx="46" cy="62" r="2.4" fill="#fff"/><circle cx="80" cy="62" r="2.4" fill="#fff"/>
         <path d="M54 90q8 7 16 0" stroke="#15151c" stroke-width="3" stroke-linecap="round" fill="none"/>
         <ellipse cx="32" cy="84" rx="7" ry="4" fill="#ffb3a3" opacity=".7"/><ellipse cx="90" cy="84" rx="7" ry="4" fill="#ffb3a3" opacity=".7"/>
-        <!-- arm reaching to the block -->
-        <path d="M6 100C-30 104-56 110-74 116" stroke="url(#sheet)" stroke-width="20" stroke-linecap="round" fill="none"/>
+        <!-- short raised arm with a mitten hand, holding the block up -->
+        <path d="M8 66C0 56-4 44-8 32L-22 36C-17 50-9 66 2 82Z" fill="url(#sheet)"/>
+        <circle cx="-15" cy="23" r="11" fill="#ffffff"/>
         <!-- pencil behind its "ear" -->
         <g transform="translate(96 10) rotate(30)"><rect width="8" height="38" rx="2" fill="#d9954d"/><path d="M0 38l4 9 4-9z" fill="#15151c"/></g>
       </g>
