@@ -97,6 +97,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .close-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
 .close h2{color:#fff}
 .close p{color:#dfe2ff;margin:12px 0 0;font-size:18px}
+.close .call{font-size:15px;margin-top:14px}
+.close .call a{color:#fff}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
 @media(max-width:860px){.hero-top,.offer,.close-in,.rule{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.inc ul,.faq,.prices{grid-template-columns:minmax(0,1fr)}}
@@ -125,7 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <div>
         <p class="sub">Ghost Bench Studio builds custom Shopify storefront features for design-led agencies. You send the Figma, we hand back a finished, tested feature. Your client never knows we were here.</p>
         <div class="cta-row">
-          <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature">Start a feature <span aria-hidden="true">→</span></a>
+          <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature&amp;body=Hi%20Ghost%20Bench%2C%0A%0AName%20and%20agency%3A%20%0AFigma%20link%3A%20%0AStore%20and%20theme%20setup%20%28theme%2C%20and%20whether%20the%20content%20lives%20in%20Shopify%20or%20comes%20from%20a%20PIM%2C%20app%20or%20data%20feed%29%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Start a feature <span aria-hidden="true">→</span></a>
           <span class="small">or email <a href="mailto:hello@ghostbench.studio">hello@ghostbench.studio</a></span>
         </div>
         <p class="small tagline">White-label by default. Your name on it, our hands build it.</p>
@@ -274,12 +276,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         <div class="step">
           <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 18h20M18 26h20M18 34h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M30 44l5 5 10-12" stroke="#d9954d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
           <h3>Sign off the scope</h3>
-          <p>Within two business days you get a written scope and a fixed price. Pay upfront and you're on the bench.</p>
+          <p>Within two business days we confirm the feature count, lock the written scope, and send your invoice. Pay upfront and you're on the bench.</p>
         </div>
         <div class="step">
           <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 50V24a20 20 0 0 1 40 0v26l-6.5-5-6.5 5-6.5-5-6.5 5-6.5-5z" fill="currentColor"/><circle cx="21" cy="26" r="3" fill="#fff"/><circle cx="35" cy="26" r="3" fill="#fff"/><path d="M23 34q5 4 10 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
           <h3>Get a finished feature</h3>
-          <p>We build it, test it, and deliver it ready for your client's theme, with notes your team can hand off under your own name.</p>
+          <p>Your first build lands on staging within 5 to 7 business days. We test it and deliver it ready for your client's theme, with notes your team can hand off under your own name.</p>
         </div>
       </div>
     </div>
@@ -313,7 +315,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         <div class="price pack">
           <h3>Four-feature pack <span class="tag">15% off</span></h3>
           <div class="amt">$4,080 <span class="per">USD</span></div>
-          <p>Four features for the price of about three and a half. Use them on one build or spread them across clients within six months.</p>
+          <p>Save $720. Use them on one build or spread them across clients within six months.</p>
         </div>
       </div>
       <div class="rule">
@@ -328,11 +330,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <h2 id="faq-h">Questions agencies ask</h2>
       <div class="faq">
         <div><h3>What counts as a feature?</h3><p>One thing a shopper sees or uses, built to work everywhere it shows up. That might be a single section, a few sections working together, or an add-on to the product page or cart: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator. Not sure? Send the Figma and we&#x27;ll tell you how many features it is before you pay anything.</p></div>
-        <div><h3>How long does it take?</h3><p>Most features ship within 10 business days of sign-off. If you have a launch date, tell us upfront and we&#x27;ll confirm whether we can hit it before you commit.</p></div>
+        <div><h3>What isn&#x27;t a storefront feature?</h3><p>Custom apps, ERP or PIM integrations, and bespoke checkout or backend logic. We scope those separately as custom engineering. A feature can still read data from common apps such as reviews, subscriptions or metafields, and we name any app dependencies in the scope before you sign off.</p></div>
+        <div><h3>How long does it take?</h3><p>The first build is on staging within 5 to 7 business days of sign-off. Both rounds of refinements are done within 10 business days of sign-off, as long as your feedback comes back within 2 business days each time. Have a launch date? Tell us upfront and we&#x27;ll confirm we can hit it before you commit.</p></div>
         <div><h3>Will my client know you exist?</h3><p>Only if you tell them. You own the client relationship, the credit and the invoice. We work with your team, and we&#x27;re happy to sign your NDA.</p></div>
         <div><h3>What do you need from us?</h3><p>The Figma file, collaborator access to the store (or a staging store, if your client has one), any copy or product data you already have, and a rough picture of the setup. Is the feature a self-contained piece of the theme, or does it sit at the end of a data pipeline? Either is fine; we just scope and test it differently. If data flows in from outside Shopify, we want to build and test against that real data, so we&#x27;ll need it reaching the store we work in. Real content makes for a better feature.</p></div>
         <div><h3>What if the design changes partway through?</h3><p>Small clarifications are part of the job. A new layout, new behaviour or new functionality is quoted as a new feature, so the original price never changes.</p></div>
-        <div><h3>Do you work with apps and integrations?</h3><p>Yes, when the feature needs to read data from a common app such as reviews, subscriptions or metafields. We&#x27;ll name any app dependencies in the scope before you sign off.</p></div>
         <div><h3>Which themes do you build for?</h3><p>Any Online Store 2.0 theme, including Dawn, Horizon and most premium themes. Heavily customised or legacy themes are fine too; we&#x27;ll flag anything unusual in the scope.</p></div>
         <div><h3>How do we pay?</h3><p>By card or bank transfer against an invoice, in full before work starts. Packs are paid upfront too.</p></div>
       </div>
@@ -343,10 +345,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <div class="wrap close-in">
       <div>
         <h2 id="close-h">Got a Figma file that needs a pair of hands?</h2>
-        <p>Send it over. You'll have a scope and a fixed price within two business days.</p>
+        <p>Send it over. Within two business days you'll have a confirmed feature count, a written scope and an invoice.</p>
       </div>
       <div>
-        <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature">Email hello@ghostbench.studio</a>
+        <a class="btn" href="mailto:hello@ghostbench.studio?subject=Starting%20a%20feature&amp;body=Hi%20Ghost%20Bench%2C%0A%0AName%20and%20agency%3A%20%0AFigma%20link%3A%20%0AStore%20and%20theme%20setup%20%28theme%2C%20and%20whether%20the%20content%20lives%20in%20Shopify%20or%20comes%20from%20a%20PIM%2C%20app%20or%20data%20feed%29%3A%20%0ATarget%20launch%20date%3A%20%0A%0AAnything%20else%20we%20should%20know%3A%20%0A">Email hello@ghostbench.studio</a>
+        <p class="call"><a href="https://cal.com/ashley-villeneuve-8jxehh/15min">Prefer a 15-minute intro call first?</a></p>
       </div>
     </div>
   </section>
