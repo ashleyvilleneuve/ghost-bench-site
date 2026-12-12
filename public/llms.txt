@@ -9,6 +9,10 @@ This file summarises https://ghostbench.studio/ for AI agents and assistants wor
 - Small, design-forward agencies whose clients are beauty, wellness and food and beverage brands on Shopify Plus.
 - White-label by default: the agency owns the client relationship, the credit and the invoice. No Ghost Bench branding appears in the code, comments or notes. NDAs are welcome.
 
+## Who builds it
+
+- Built by a senior Shopify engineer with seven years on Shopify's Plus Frontend Development team, making custom features for Plus merchants and helping their developers build for Shopify.
+
 ## What a feature is
 
 - One thing a shopper sees or uses, built to work everywhere it shows up: a single section, a few sections working together, or an add-on to the product page or cart. Examples: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator.
