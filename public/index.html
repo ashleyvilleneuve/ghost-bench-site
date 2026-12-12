@@ -121,10 +121,25 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .close .incl{font-size:16px;margin-top:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.demo{margin:0;display:grid;gap:14px;align-content:start}
+.clip{position:relative;border-radius:16px;overflow:hidden;background:var(--panel);aspect-ratio:4/5;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(21,21,28,.35)}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:rgba(21,21,28,.72);color:#fff;cursor:pointer}
+.play:hover{background:rgba(21,21,28,.88)}
+.play:focus-visible{outline:3px solid var(--cobd);outline-offset:3px}
+.play svg{width:18px;height:18px}
+.play .i-play,.play.paused .i-pause{display:none}
+.play.paused .i-play{display:block}
+.demo figcaption{display:grid;gap:4px}
+.demo .brand{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.demo figcaption p{margin:0;color:var(--soft)}
+.work-note{margin:28px 0 0;color:var(--soft)}
+.work-note a{color:var(--cobd);font-weight:600}
 .close .call a{color:#fff}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
-@media(max-width:860px){.hero-top,.offer,.close-in,.rule{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.inc ul,.faq,.prices{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr);max-width:440px}.hero-top,.offer,.close-in,.rule{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.inc ul,.faq,.prices{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.navl{display:none}.hero h1{font-size:clamp(36px,10vw,44px)}}
 </style>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Ghost Bench Studio for AI agents">
@@ -196,6 +211,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       </a>
       <div class="navl">
         <a href="#how">How it works</a>
+        <a href="#work">Work</a>
         <a href="#included">What's included</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
@@ -366,6 +382,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     </div>
   </section>
 
+  <section class="band" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">See the work</h2>
+      <p class="lead" style="max-width:44em">Our client work is white-label, so it stays with our clients. These three were built for made-up brands on our own demo store, the same way we build for you: native to the theme, editable in the theme editor, no apps.</p>
+      <div class="work">
+        <figure class="demo">
+          <div class="clip">
+            <video src="/work/mossline.mp4" poster="/work/mossline.jpg" muted loop playsinline preload="none" width="720" height="900" aria-label="Screen recording: a shopper filters a skincare formula by benefit and opens ingredient details."></video>
+            <button class="play paused" type="button" aria-label="Play ingredient explorer video" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          </div>
+          <figcaption>
+            <span class="brand">Mossline · skincare</span>
+            <h3>Ingredient explorer</h3>
+            <p>Filter the formula by benefit, open any ingredient for its origin and dose, and jump to the products it's in.</p>
+          </figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="clip">
+            <video src="/work/ourlet.mp4" poster="/work/ourlet.jpg" muted loop playsinline preload="none" width="720" height="900" aria-label="Screen recording: a shopper answers three questions, gets a foundation shade match and adds it to the bag."></video>
+            <button class="play paused" type="button" aria-label="Play shade finder video" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          </div>
+          <figcaption>
+            <span class="brand">Maison Ourlet · cosmetics</span>
+            <h3>Shade finder</h3>
+            <p>Three quick questions narrow seventeen shades to one match, with close alternatives when a shade sells out.</p>
+          </figcaption>
+        </figure>
+        <figure class="demo">
+          <div class="clip">
+            <video src="/work/crumb.mp4" poster="/work/crumb.jpg" muted loop playsinline preload="none" width="720" height="900" aria-label="Screen recording: a shopper fills a three-item snack box, swaps one item and adds the box to the cart."></video>
+            <button class="play paused" type="button" aria-label="Play build a box video" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          </div>
+          <figcaption>
+            <span class="brand">Crumb &amp; Kettle · snacks</span>
+            <h3>Build a box</h3>
+            <p>Pick a box size, fill it, swap things out, and add the whole box to the cart in one go.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="work-note">Rather click through them yourself? <a href="mailto:hello@ghostbench.studio?subject=Live%20demo">Ask for a live demo</a> and we&#x27;ll send you a link.</p>
+    </div>
+  </section>
+
   <section class="band inc" id="included" aria-labelledby="inc-h">
     <div class="wrap">
       <h2 id="inc-h">What's included in every feature</h2>
@@ -477,6 +536,27 @@ Anything else we should know: </pre>
       clearTimeout(b._t);
       b._t = setTimeout(() => { b.classList.toggle("done", false); status.textContent = ""; }, 2500);
     });
+  }
+}
+</script>
+<script>
+{
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting && !v.dataset.held && !still.matches) v.play().catch(() => {});
+      else if (!e.isIntersecting) v.pause();
+    }
+  }, { threshold: 0.4 }) : null;
+  for (const v of document.querySelectorAll(".clip video")) {
+    const b = v.parentElement.querySelector(".play");
+    const name = b.getAttribute("aria-label").replace(/^Play /, "");
+    const sync = () => { b.classList.toggle("paused", v.paused); b.setAttribute("aria-label", (v.paused ? "Play " : "Pause ") + name); };
+    v.addEventListener("play", sync); v.addEventListener("pause", sync);
+    b.hidden = false;
+    b.addEventListener("click", () => { if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = "1"; v.pause(); } });
+    if (io) io.observe(v);
   }
 }
 </script>
