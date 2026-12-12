@@ -86,7 +86,14 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .price.pack{background:var(--cob);color:#fff;border-color:var(--cob)}
 .price .amt{font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:clamp(40px,5vw,56px);line-height:1;margin:14px 0 4px;white-space:nowrap}
 .price .per{font-size:14px;opacity:.8}
+.price{display:flex;flex-direction:column}
 .price p{margin:14px 0 0}
+.pay{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.price .pay{margin-top:22px}
+.price p:last-of-type{flex:1 0 auto}
+.pay:hover{background:var(--ink);color:var(--bg)}
+.pack .pay:hover{background:#fff;color:var(--cob)}
+.pay-note{margin:18px 0 0;color:var(--soft);font-size:15px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--oak);color:#1b1208}
 .rule p{margin:0;color:var(--soft)}
 .rule{margin-top:20px;display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:20px 24px;border-radius:16px;background:var(--panel)}
@@ -153,6 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         "name": "One feature",
         "description": "One custom Shopify storefront feature built from your Figma, tested and delivered white-label, with two rounds of refinements. Paid upfront.",
         "price": "1200",
+        "url": "https://buy.stripe.com/00w5kEfotgrncPHa3kgfu00",
         "priceCurrency": "USD",
         "itemOffered": {
           "@type": "Service",
@@ -164,6 +172,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         "name": "Four-feature pack",
         "description": "Four storefront features at 15% off, for one build or spread across clients within six months. Paid upfront.",
         "price": "4080",
+        "url": "https://buy.stripe.com/6oU3cw9054IFaHzcbsgfu01",
         "priceCurrency": "USD",
         "itemOffered": {
           "@type": "Service",
@@ -381,13 +390,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
           <h3>One feature</h3>
           <div class="amt">$1,200 <span class="per">USD</span></div>
           <p>Fixed price, paid upfront. One custom feature, built from your Figma, everything above included.</p>
+          <a class="pay" href="https://buy.stripe.com/00w5kEfotgrncPHa3kgfu00" rel="noopener">Pay for one feature <span aria-hidden="true">→</span></a>
         </div>
         <div class="price pack">
           <h3>Four-feature pack <span class="tag">15% off</span></h3>
           <div class="amt">$4,080 <span class="per">USD</span></div>
           <p>Save $720. Use them on one build or spread them across clients within six months.</p>
+          <a class="pay" href="https://buy.stripe.com/6oU3cw9054IFaHzcbsgfu01" rel="noopener">Pay for the four-pack <span aria-hidden="true">→</span></a>
         </div>
       </div>
+      <p class="pay-note">Scope comes first. Once we&#x27;ve confirmed your feature count, pay here through secure Stripe checkout.</p>
       <div class="rule">
         <h3>Anything new is a new feature.</h3>
         <p>If the design changes after sign-off, or the client wants something extra, we quote it as its own feature. No hourly creep, no surprise invoices.</p>
@@ -406,7 +418,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
         <div><h3>What do you need from us?</h3><p>The Figma file, collaborator access to the store (or a staging store, if your client has one), any copy or product data you already have, and a rough picture of the setup. Is the feature a self-contained piece of the theme, or does it sit at the end of a data pipeline? Either is fine; we just scope and test it differently. If data flows in from outside Shopify, we want to build and test against that real data, so we&#x27;ll need it reaching the store we work in. Real content makes for a better feature.</p></div>
         <div><h3>What if the design changes partway through?</h3><p>Small clarifications are part of the job. A new layout, new behaviour or new functionality is quoted as a new feature, so the original price never changes.</p></div>
         <div><h3>Which themes do you build for?</h3><p>Any Online Store 2.0 theme, including Dawn, Horizon and most premium themes. Heavily customised or legacy themes are fine too; we&#x27;ll flag anything unusual in the scope.</p></div>
-        <div><h3>How do we pay?</h3><p>By card or bank transfer against an invoice, in full before work starts. Packs are paid upfront too.</p></div>
+        <div><h3>How do we pay?</h3><p>In full before work starts, once your scope is confirmed. Pay by card through the Stripe links in Pricing, or by bank transfer against an invoice. Packs are paid upfront too.</p></div>
       </div>
     </div>
   </section>
