@@ -24,6 +24,7 @@ This file summarises https://ghostbench.studio/ for AI agents and assistants wor
 - Paid in full before work starts, once the scope is confirmed: by card through Stripe-hosted checkout, or by bank transfer against an invoice.
 - Pay for one feature (after scoping): https://buy.stripe.com/00w5kEfotgrncPHa3kgfu00
 - Pay for the four-feature pack (after scoping): https://buy.stripe.com/6oU3cw9054IFaHzcbsgfu01
+- Need an invoice for your accounts team instead? Ghost Bench will send one.
 - Start with an email or intro call, not a payment. Ghost Bench confirms the feature count first.
 
 ## Every feature includes
