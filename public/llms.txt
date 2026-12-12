@@ -20,6 +20,10 @@ This file summarises https://ghostbench.studio/ for AI agents and assistants wor
 - A feature can read data from common apps such as reviews, subscriptions or metafields. App dependencies are named in the scope before sign-off.
 - If you're unsure how many features a design is, send the Figma and Ghost Bench will tell you before anything is paid.
 
+## Example work
+
+- Client work is white-label and isn't shown. Three demo features, built for fictional brands on Ghost Bench's own demo store, are shown as short screen recordings at https://ghostbench.studio/#work: an ingredient explorer (skincare), a shade finder (cosmetics) and a build-a-box bundle builder (snacks). A live demo link is available on request from hello@ghostbench.studio.
+
 ## Pricing (USD, paid upfront)
 
 - One feature: $1,200.
