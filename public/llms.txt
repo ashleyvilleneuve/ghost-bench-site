@@ -15,9 +15,11 @@ This file summarises https://ghostbench.studio/ for AI agents and assistants wor
 
 ## What a feature is
 
-- One thing a shopper sees or uses, built to work everywhere it shows up: a single section, a few sections working together, or an add-on to the product page or cart. Examples: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator.
-- Not storefront features (scoped separately as custom engineering): custom apps, ERP or PIM integrations, and bespoke checkout or backend logic.
+- One thing a shopper sees or uses, built to work everywhere it shows up: a single section, a few sections working together, or an add-on to the product page or cart. Examples: a shoppable lookbook, an ingredient explorer, a shade finder, a store locator.
+- Not storefront features (scoped separately as custom engineering): custom apps, ERP or PIM integrations, backend logic, and checkout changes beyond what Shopify's checkout extensions allow. Checkout extensions themselves (Shopify Plus) are in scope: display-only ones count as one feature, ones that change behaviour as two.
 - A feature can read data from common apps such as reviews, subscriptions or metafields. App dependencies are named in the scope before sign-off.
+- Counting rule: one feature is one self-contained component or behaviour that can be tested on its own. Anything that changes how checkout behaves, calls an outside API or spans several templates counts as more than one. The count is confirmed in the written scope before payment.
+- Example counts (examples, not a full menu): shade finder 1; ingredient explorer 1; build a box 2 (touches the cart, variants and stock); mega menu for Dawn or Dawn-based themes 1 (Horizon has one built in); store locator 1; display-only checkout extension such as a banner (Shopify Plus) 1; checkout extension that changes behaviour (Shopify Plus) 2. Anything else is scoped on request.
 - If you're unsure how many features a design is, send the Figma and Ghost Bench will tell you before anything is paid.
 
 ## Example work
@@ -44,6 +46,14 @@ This file summarises https://ghostbench.studio/ for AI agents and assistants wor
 - Online Store 2.0 support, including Dawn, Horizon and most premium themes.
 - Handoff to the agency's repo or as a pull request, with short notes and a walkthrough video.
 - Two rounds of refinements within the agreed scope. Fixes for anything that doesn't work as signed off never count as a round.
+
+## Terms (summary of https://ghostbench.studio/terms)
+
+- 30-day fix window: a defect is Ghost Bench's code not behaving as the signed-off scope says. Reported within 30 days of acceptance (when the second refinement round is delivered, or 5 business days after any delivery with no reply), it's fixed at no charge and never counts as a refinement round.
+- Not covered: Shopify's native behaviour or changes to it, third-party apps or their updates, and theme updates or edits made by anyone after handoff. These can be quoted as new work.
+- Cancel before the first build is on staging: refund less 25% for scoping and setup. After that: no refund, and the work done so far belongs to the agency. If Ghost Bench cancels or can't deliver: full refund for undelivered features.
+- Four-feature pack features not started within six months of payment expire and aren't refundable.
+- The services agreement and Feature Order govern each job.
 
 ## Timeline
 
@@ -79,4 +89,5 @@ Anything else we should know:
 ## Links
 
 - [Website](https://ghostbench.studio/): the full offer, pricing and FAQ
+- [Terms](https://ghostbench.studio/terms): fix window, refunds, packs and feature counts
 - [LinkedIn](https://www.linkedin.com/company/ghostbench/): company page with updates and short demo clips

@@ -100,6 +100,17 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:32px}
 .faq h3{margin-bottom:8px}
 .faq p{color:var(--soft);margin:0}
+.counts{margin-top:12px;color:var(--soft)}
+.counts summary{cursor:pointer;font-weight:600;color:var(--cobd);width:fit-content;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.counts summary::-webkit-details-marker{display:none}
+.counts summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.counts[open] summary::before{transform:rotate(45deg)}
+.counts summary:focus-visible{outline:3px solid var(--oak);outline-offset:3px;border-radius:4px}
+.counts p{margin:4px 0 10px}
+.counts ul{margin:0 0 10px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.counts li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.counts li span{flex:1 1 0}
+.counts li b{flex:none;color:var(--ink);font-weight:600;white-space:nowrap}
 .close{background:var(--cob);color:#fff}
 .close-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
 .close h2{color:#fff}
@@ -459,7 +470,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
           <a class="pay" href="https://buy.stripe.com/6oU3cw9054IFaHzcbsgfu01" rel="noopener">Pay for the four-pack <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <p class="pay-note">Scope comes first. Once we&#x27;ve confirmed your feature count, pay here through secure Stripe checkout. Need an invoice for your accounts team? We&#x27;ll send one.</p>
+      <p class="pay-note"><strong>30-day fix window included.</strong> Scope comes first. Once we&#x27;ve confirmed your feature count, pay here through secure Stripe checkout. Need an invoice for your accounts team? We&#x27;ll send one. <a href="/terms">Terms</a></p>
       <div class="rule">
         <h3>Anything new is a new feature.</h3>
         <p>If the design changes after sign-off, or the client wants something extra, we quote it as its own feature. No hourly creep, no surprise invoices.</p>
@@ -471,8 +482,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <div class="wrap">
       <h2 id="faq-h">Questions agencies ask</h2>
       <div class="faq">
-        <div><h3>What counts as a feature?</h3><p>One thing a shopper sees or uses, built to work everywhere it shows up. That might be a single section, a few sections working together, or an add-on to the product page or cart: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator. Not sure? Send the Figma and we&#x27;ll tell you how many features it is before you pay anything.</p></div>
-        <div><h3>What isn&#x27;t a storefront feature?</h3><p>Custom apps, ERP or PIM integrations, and bespoke checkout or backend logic. We scope those separately as custom engineering. A feature can still read data from common apps such as reviews, subscriptions or metafields, and we name any app dependencies in the scope before you sign off.</p></div>
+        <div><h3>What counts as a feature?</h3><p>One thing a shopper sees or uses, built to work everywhere it shows up. That might be a single section, a few sections working together, or an add-on to the product page or cart: a shoppable lookbook, an ingredient explorer, a shade finder, a store locator. Not sure? Send the Figma and we&#x27;ll tell you how many features it is before you pay anything.</p><details class="counts"><summary>How we count features</summary><p>One feature is one self-contained component or behaviour that can be tested on its own. Anything that changes how checkout behaves, calls an outside API or spans several templates counts as more than one, and we confirm the count while scoping.</p><p>Some examples, not a full menu:</p><ul><li><span>Shade finder</span><b>1 feature</b></li><li><span>Ingredient explorer</span><b>1 feature</b></li><li><span>Build a box (touches the cart, variants and stock)</span><b>2 features</b></li><li><span>Mega menu (for Dawn and Dawn-based themes; Horizon has one built in)</span><b>1 feature</b></li><li><span>Store locator</span><b>1 feature</b></li><li><span>Checkout extension, display only, such as a banner (Shopify Plus)</span><b>1 feature</b></li><li><span>Checkout extension that changes behaviour (Shopify Plus)</span><b>2 features</b></li></ul><p>Something else in mind? Tell us and we&#x27;ll scope it.</p></details></div>
+        <div><h3>What isn&#x27;t a storefront feature?</h3><p>Custom apps, ERP or PIM integrations, backend logic, and checkout changes beyond what Shopify&#x27;s checkout extensions allow. We scope those separately as custom engineering. A feature can still read data from common apps such as reviews, subscriptions or metafields, and we name any app dependencies in the scope before you sign off.</p></div>
         <div><h3>How long does it take?</h3><p>The first build is on staging within 5 to 7 business days of sign-off. Both rounds of refinements are done within 10 business days of sign-off, as long as your feedback comes back within 2 business days each time. Have a launch date? Tell us upfront and we&#x27;ll confirm we can hit it before you commit.</p></div>
         <div><h3>Will my client know you exist?</h3><p>Only if you tell them. You own the client relationship, the credit and the invoice. We work with your team, and we&#x27;re happy to sign your NDA.</p></div>
         <div><h3>What do you need from us?</h3><p>The Figma file, collaborator access to the store (or a staging store, if your client has one), any copy or product data you already have, and a rough picture of the setup. Is the feature a self-contained piece of the theme, or does it sit at the end of a data pipeline? Either is fine; we just scope and test it differently. If data flows in from outside Shopify, we want to build and test against that real data, so we&#x27;ll need it reaching the store we work in. Real content makes for a better feature.</p></div>
@@ -510,7 +521,7 @@ Anything else we should know: </pre>
 <footer>
   <div class="wrap">
     <span>Ghost Bench Studio · Hand-built Shopify features, delivered under your name · Vancouver, BC · <a href="mailto:hello@ghostbench.studio">hello@ghostbench.studio</a></span>
-    <span>Ghost Bench Studio is independent and not affiliated with Shopify Inc. · <a href="https://www.linkedin.com/company/ghostbench/" rel="noopener">LinkedIn</a> · <a href="/llms.txt">For AI agents</a></span>
+    <span>Ghost Bench Studio is independent and not affiliated with Shopify Inc. · <a href="https://www.linkedin.com/company/ghostbench/" rel="noopener">LinkedIn</a> · <a href="/terms">Terms</a> · <a href="/llms.txt">For AI agents</a></span>
   </div>
 </footer>
 
