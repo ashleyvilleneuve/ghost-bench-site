@@ -49,7 +49,7 @@ This file summarises https://ghostbench.studio/ for AI agents and assistants wor
 
 ## Terms (summary of https://ghostbench.studio/terms)
 
-- 30-day fix window: a defect is Ghost Bench's code not behaving as the signed-off scope says. Reported within 30 days of handoff, it's fixed at no charge and never counts as a refinement round.
+- 30-day fix window: a defect is Ghost Bench's code not behaving as the signed-off scope says. Reported within 30 days of acceptance (when the second refinement round is delivered, or 5 business days after any delivery with no reply), it's fixed at no charge and never counts as a refinement round.
 - Not covered: Shopify's native behaviour or changes to it, third-party apps or their updates, and theme updates or edits made by anyone after handoff. These can be quoted as new work.
 - Cancel before the first build is on staging: refund less 25% for scoping and setup. After that: no refund, and the work done so far belongs to the agency. If Ghost Bench cancels or can't deliver: full refund for undelivered features.
 - Four-feature pack features not started within six months of payment expire and aren't refundable.
