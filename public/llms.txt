@@ -18,7 +18,8 @@ This file summarises https://ghostbench.studio/ for AI agents and assistants wor
 - One thing a shopper sees or uses, built to work everywhere it shows up: a single section, a few sections working together, or an add-on to the product page or cart. Examples: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator.
 - Not storefront features (scoped separately as custom engineering): custom apps, ERP or PIM integrations, and bespoke checkout or backend logic.
 - A feature can read data from common apps such as reviews, subscriptions or metafields. App dependencies are named in the scope before sign-off.
-- In a bigger build, a large or complex piece may count as two or three features. The count is confirmed in the written scope before payment.
+- Counting rule: one feature is one self-contained component or behaviour that can be tested on its own. Anything that touches checkout, an outside API or several templates counts as more than one. The count is confirmed in the written scope before payment.
+- Example counts (examples, not a full menu): ingredient explorer 1; shade finder 1; build a box 1; mega menu for Dawn or Dawn-based themes 1 (Horizon has one built in); checkout extension (Shopify Plus) 2. Anything else is scoped on request.
 - If you're unsure how many features a design is, send the Figma and Ghost Bench will tell you before anything is paid.
 
 ## Example work

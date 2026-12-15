@@ -100,6 +100,17 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:32px}
 .faq h3{margin-bottom:8px}
 .faq p{color:var(--soft);margin:0}
+.counts{margin-top:12px;color:var(--soft)}
+.counts summary{cursor:pointer;font-weight:600;color:var(--cobd);width:fit-content;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.counts summary::-webkit-details-marker{display:none}
+.counts summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.counts[open] summary::before{transform:rotate(45deg)}
+.counts summary:focus-visible{outline:3px solid var(--oak);outline-offset:3px;border-radius:4px}
+.counts p{margin:4px 0 10px}
+.counts ul{margin:0 0 10px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.counts li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.counts li span{flex:1 1 0}
+.counts li b{flex:none;color:var(--ink);font-weight:600;white-space:nowrap}
 .close{background:var(--cob);color:#fff}
 .close-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
 .close h2{color:#fff}
@@ -471,7 +482,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <div class="wrap">
       <h2 id="faq-h">Questions agencies ask</h2>
       <div class="faq">
-        <div><h3>What counts as a feature?</h3><p>One thing a shopper sees or uses, built to work everywhere it shows up. That might be a single section, a few sections working together, or an add-on to the product page or cart: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator. In a bigger build, a large or complex piece may count as two or three. Not sure? Send the Figma and we&#x27;ll tell you how many features it is before you pay anything.</p></div>
+        <div><h3>What counts as a feature?</h3><p>One thing a shopper sees or uses, built to work everywhere it shows up. That might be a single section, a few sections working together, or an add-on to the product page or cart: a shoppable lookbook, an ingredient explorer, a bundle builder, a store locator. Not sure? Send the Figma and we&#x27;ll tell you how many features it is before you pay anything.</p><details class="counts"><summary>How we count features</summary><p>One feature is one self-contained component or behaviour that can be tested on its own. Anything that touches checkout, an outside API or several templates counts as more than one, and we confirm the count while scoping.</p><p>Some examples, not a full menu:</p><ul><li><span>Ingredient explorer</span><b>1 feature</b></li><li><span>Shade finder</span><b>1 feature</b></li><li><span>Build a box</span><b>1 feature</b></li><li><span>Mega menu (for Dawn and Dawn-based themes; Horizon has one built in)</span><b>1 feature</b></li><li><span>Checkout extension (Shopify Plus)</span><b>2 features</b></li></ul><p>Something else in mind? Tell us and we&#x27;ll scope it.</p></details></div>
         <div><h3>What isn&#x27;t a storefront feature?</h3><p>Custom apps, ERP or PIM integrations, and bespoke checkout or backend logic. We scope those separately as custom engineering. A feature can still read data from common apps such as reviews, subscriptions or metafields, and we name any app dependencies in the scope before you sign off.</p></div>
         <div><h3>How long does it take?</h3><p>The first build is on staging within 5 to 7 business days of sign-off. Both rounds of refinements are done within 10 business days of sign-off, as long as your feedback comes back within 2 business days each time. Have a launch date? Tell us upfront and we&#x27;ll confirm we can hit it before you commit.</p></div>
         <div><h3>Will my client know you exist?</h3><p>Only if you tell them. You own the client relationship, the credit and the invoice. We work with your team, and we&#x27;re happy to sign your NDA.</p></div>
